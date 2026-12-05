@@ -21,7 +21,7 @@ from src.data.dataset import get_dataloaders, get_test_dataloader
 from src.models.bertimbau_module import BERTimbauForAES
 from src.utils.metrics import evaluate_predictions
 
-DEFAULT_MODEL = "microsoft/mdeberta-v3-base"
+DEFAULT_MODEL = "neuralmind/bert-base-portuguese-cased"
 COMPETENCIES = ["c1", "c2", "c3", "c4", "c5"]
 DATASETS = {
     "aes_enem": "data/processed/aes_enem",
@@ -36,6 +36,10 @@ def model_slug(model_name):
 
 def checkpoint_path(model_name, train_dataset, comp_name):
     """Caminho fixo onde o melhor checkpoint de cada competência é salvo."""
+    if model_name == DEFAULT_MODEL:
+        p = os.path.join("checkpoints", train_dataset, comp_name, "best.ckpt")
+        if os.path.exists(p):
+            return p
     return os.path.join("checkpoints", model_slug(model_name), train_dataset, comp_name, "best.ckpt")
 
 
@@ -45,8 +49,8 @@ def train_competence(
         model_name=DEFAULT_MODEL,
         batch_size=8,
         max_epochs=15,
-        lr=2e-5,
-        patience=3
+        lr=3e-5,
+        patience=2
     ):
     """Treina um modelo para uma competência e salva o melhor checkpoint."""
     pl.seed_everything(42, workers=True)
@@ -82,12 +86,11 @@ def train_competence(
         precision=precision,
         callbacks=[ckpt, es],
         enable_checkpointing=True,
-        gradient_clip_val=1.0,  # Evita explosão de gradientes no DeBERTa-v3
+        gradient_clip_val=1.0,
     )
 
     trainer.fit(model, dataloaders['train'], dataloaders['val'])
 
-    # Copia o melhor checkpoint para um caminho fixo (permite avaliar depois sem retreinar)
     dest = checkpoint_path(model_name, train_dataset, comp_name)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     shutil.copyfile(ckpt.best_model_path, dest)
@@ -137,7 +140,6 @@ def predict_competence(
             logits = model(input_ids, attention_mask)
             pred_classes = corn_label_from_logits(logits)
 
-            # Converter classe (0..5) para nota real (0..200)
             preds_scores.extend((pred_classes * 40).cpu().numpy())
             real_scores.extend((labels * 40).cpu().numpy())
 
@@ -171,8 +173,8 @@ def run_full_pipeline(
         model_name=DEFAULT_MODEL,
         batch_size=8,
         max_epochs=15,
-        lr=2e-5,
-        patience=3
+        lr=3e-5,
+        patience=2
     ):
     test_dataset = test_dataset or train_dataset
     competencies = competencies or COMPETENCIES
@@ -200,7 +202,6 @@ def run_full_pipeline(
 
         results.append(evaluate_predictions(reals, preds, target_name=f"Competência {comp.upper()}"))
 
-    # Nota total (0 a 1000) = soma das 5 competências (só faz sentido com as 5)
     if set(competencies) == set(COMPETENCIES):
         total_preds = sum(all_preds[comp] for comp in COMPETENCIES)
         total_reals = sum(all_reals[comp] for comp in COMPETENCIES)
@@ -238,8 +239,8 @@ def parse_args():
     p.add_argument("--competencies", nargs="+", choices=COMPETENCIES, default=COMPETENCIES)
     p.add_argument("--batch-size", type=int, default=8)
     p.add_argument("--max-epochs", type=int, default=15)
-    p.add_argument("--lr", type=float, default=2e-5)
-    p.add_argument("--patience", type=int, default=3)
+    p.add_argument("--lr", type=float, default=3e-5)
+    p.add_argument("--patience", type=int, default=2)
     return p.parse_args()
 
 

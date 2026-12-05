@@ -193,6 +193,23 @@ O código usa o limiar 80 também na total. Como as notas totais são múltiplas
 
 ---
 
+## Plano de execução nos novos notebooks (anotado em 05/12/2026)
+
+Vou rodar os notebooks de `notebooks_colab/` **até o passo 05**, incluindo classificação e regressão.
+**Situação: concluído em `experiments/rodada_final/`.**
+
+| Feito | Notebook | O que acrescenta ao artigo | GPU |
+|---|---|---|---|
+| [x] | `00_preparacao` | Ambiente e versões; teste do código | sim |
+| [x] | `01_zerorule` | Comparação com ZeroRule (parte da Figura 3) | não |
+| [x] | `02_acuracia_e_sem_divergencia` | ACC e teste sem divergência (execuções 1 e 2) | sim |
+| [x] | `03_execucao_fiel` | Hiperparâmetros citados no artigo (15 modelos) | sim |
+| [x] | `04_essaybr_modelos_antigos` | Execuções 1 e 2 no EssayBR | sim |
+| [x] | `05_opcional_classificacao_regressao` | Comparação da Tabela 2 (30 modelos) | sim |
+
+Depois do 05, rodar o `06_tabelas_finais` (sem GPU) para gerar as tabelas e o gráfico do artigo.
+
+---
 ## 8. Mapa para o artigo (SBC, 8 a 12 páginas)
 
 | Seção do artigo | De onde tirar |

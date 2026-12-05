@@ -1,0 +1,38 @@
+[
+  {
+    "target": "Competência C1",
+    "qwk": 0.34388377750295596,
+    "rmse": 42.05259864302774,
+    "discrepancy_gt80": 6.698564593301436
+  },
+  {
+    "target": "Competência C2",
+    "qwk": 0.29061727057719045,
+    "rmse": 53.65136437707368,
+    "discrepancy_gt80": 4.784688995215311
+  },
+  {
+    "target": "Competência C3",
+    "qwk": 0.31781749483273014,
+    "rmse": 51.68917038343941,
+    "discrepancy_gt80": 5.263157894736842
+  },
+  {
+    "target": "Competência C4",
+    "qwk": 0.29217142112804473,
+    "rmse": 44.6142423673155,
+    "discrepancy_gt80": 6.698564593301436
+  },
+  {
+    "target": "Competência C5",
+    "qwk": 0.4796038055519354,
+    "rmse": 52.715722212837534,
+    "discrepancy_gt80": 5.741626794258373
+  },
+  {
+    "target": "Nota Total ENEM",
+    "qwk": 0.4925040138451594,
+    "rmse": 191.8731638473309,
+    "discrepancy_gt80": 54.066985645933016
+  }
+]

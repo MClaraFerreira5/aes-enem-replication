@@ -37,7 +37,8 @@ aes-enem-replication/
 ├── experiments/                # resultados (baseline_results.md e results_*.md/json)
 ├── checkpoints/                # melhores modelos treinados (criado ao treinar; ignorado pelo git)
 ├── notebooks/01_baseline_replication.ipynb  # execução do baseline no Google Colab
-└── docs/                       # artigo em LaTeX (template SBC)
+├── notebooks_colab/            # notebooks da rodada final de experimentos
+└── docs/                       # artigo em LaTeX (template SBC, em docs/artigo/)
 ```
 
 ## Instalação
@@ -118,7 +119,7 @@ python -m src.train --train-dataset aes_enem --test-dataset essay_br --test-spli
 
 ### Aviso: redações repetidas entre AES-ENEM e EssayBR
 
-Os dois datasets compartilham redações: o AES-ENEM (sourceA) tem 1.165 linhas, mas só ~395 redações únicas (cada uma aparece ~3 vezes, uma por avaliador), e quase todas também estão no EssayBR. Ou seja, ~6% do EssayBR já foi visto no treino do modelo do AES-ENEM. Para avaliar só em dados realmente novos:
+Os dois datasets compartilham redações: o AES-ENEM (sourceA) tem 1.165 linhas, mas só ~395 redações únicas (cada uma aparece até 3 vezes: a nota oficial, `crawled_from_web`, e as de dois avaliadores, `grader_a` e `grader_b`), e quase todas também estão no EssayBR. Ou seja, ~6% do EssayBR já foi visto no treino do modelo do AES-ENEM. Para avaliar só em dados realmente novos:
 
 ```bash
 python -m src.data.preprocessing --dataset essay_br   # cria a coluna in_aes_enem
@@ -172,7 +173,7 @@ Para usar **outro dataset** no futuro: gere `train/val/test.parquet` com as colu
 
 ## Resultados
 
-Baseline (AES-ENEM) comparado ao artigo original, em `experiments/baseline_results.md`:
+Baseline (AES-ENEM) comparado ao artigo original, em `experiments/baseline_results.md` (resultados completos da rodada final em `experiments/rodada_final/`):
 
 | Experimento | C5 QWK | C5 RMSE | Total QWK | Total RMSE | Total Discrepância (>80p) |
 |---|---|---|---|---|---|
