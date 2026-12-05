@@ -144,6 +144,23 @@ Conclusões:
 - O teste do AES-ENEM tem só 71 redações únicas; a diferença de QWK total entre os datasets (0.49 contra 0.57) é pequena demais para afirmar que o modelo generaliza melhor no EssayBR. Não foi calculado intervalo de confiança.
 - Não verificado: se o modelo tem viés (prevê notas mais baixas, já que treinou em dados com média 530 e o EssayBR tem média 640).
 
+## Passo 9 ✅ Comparação com o artigo original (Tabela 4, ordinal, base, teste completo)
+
+| | QWK artigo | QWK aqui | RMSE artigo | RMSE aqui | Divergência artigo | Divergência aqui |
+|---|---|---|---|---|---|---|
+| C1 | 0,29 | 0,3439 | 44,47 | 42,05 | 7,40% | 6,70% |
+| C2 | 0,37 | 0,2906 | 51,35 | 53,65 | 4,62% | 4,78% |
+| C3 | 0,47 | 0,3178 | 46,26 | 51,69 | 0,92% | 5,26% |
+| C4 | 0,29 | 0,2922 | 47,45 | 44,61 | 6,94% | 6,70% |
+| C5 | 0,50 | 0,4796 | 51,49 | 52,72 | 3,24% | 5,74% |
+| **Média** | **0,384** | **0,345** | **48,20** | **48,94** | **4,62%** | **5,84%** |
+
+- Nas médias a replicação fica próxima do artigo; a maior diferença é em **C3** (QWK 0,32 contra 0,47; divergência 5,26% contra 0,92%).
+- O artigo tem duas casas decimais: a diferença de C4 (0,29 contra 0,2922) está dentro do arredondamento. Com 209 instâncias de teste, 1 redação = 0,48 p.p. de divergência.
+- O artigo **não reporta a nota total** nessa tabela. Os valores de "Artigo Original" em `baseline_results.md` (C5 QWK 0,4820; total QWK 0,5640) não aparecem nela.
+- Não calculados aqui: acurácia (ACC) e o subconjunto sem divergência entre anotadores ("Non-Divergent Test Set", que o artigo recomenda como padrão).
+- Causas possíveis, não testadas: versão dos dados (209 instâncias de teste aqui; o artigo cita 213) e hiperparâmetros / critério de parada.
+
 ---
 
 ## Limitações conhecidas

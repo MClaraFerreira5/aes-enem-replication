@@ -12,12 +12,12 @@ __pycache__/
 *.pyc
 
 *.ini
-docs/main.aux
-docs/main.log
-docs/main.fdb_latexmk
-docs/main.fls
-docs/main.bbl
-docs/main.synctex.gz
-docs/main.blg
+docs/artigo/main.aux
+docs/artigo/main.log
+docs/artigo/main.fdb_latexmk
+docs/artigo/main.fls
+docs/artigo/main.bbl
+docs/artigo/main.synctex.gz
+docs/artigo/main.blg
 # Checkpoints dos modelos treinados
 checkpoints/

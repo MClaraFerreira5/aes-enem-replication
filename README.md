@@ -36,8 +36,8 @@ aes-enem-replication/
 │   └── train.py                # treino + avaliação (ponto de entrada)
 ├── experiments/                # resultados (baseline_results.md e results_*.md/json)
 ├── checkpoints/                # melhores modelos treinados (criado ao treinar; ignorado pelo git)
-├── notebooks/01_baseline_replication.ipynb  # execução do baseline no Google Colab
-└── docs/                       # artigo em LaTeX (template SBC)
+├── notebooks_anteriores/01_baseline_replication.ipynb  # execução do baseline no Google Colab
+└── docs/                       # artigo em LaTeX (template SBC, em docs/artigo/)
 ```
 
 ## Instalação
@@ -71,7 +71,7 @@ Ao final são impressas as métricas por competência e da nota total, e salvas 
 `experiments/results_aes_enem_on_aes_enem.md` (e `.json`). Os melhores checkpoints ficam em
 `checkpoints/aes_enem/c1/best.ckpt`, … , `c5/best.ckpt`.
 
-No Google Colab (como em `notebooks/01_baseline_replication.ipynb`):
+No Google Colab (como em `notebooks_anteriores/01_baseline_replication.ipynb`):
 
 ```python
 from google.colab import drive
@@ -172,7 +172,7 @@ Para usar **outro dataset** no futuro: gere `train/val/test.parquet` com as colu
 
 ## Resultados
 
-Baseline (AES-ENEM) comparado ao artigo original, em `experiments/baseline_results.md`:
+Baseline (AES-ENEM) comparado ao artigo original, em `experiments/exec1_baseline/baseline_results.md`:
 
 | Experimento | C5 QWK | C5 RMSE | Total QWK | Total RMSE | Total Discrepância (>80p) |
 |---|---|---|---|---|---|

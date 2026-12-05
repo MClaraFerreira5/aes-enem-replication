@@ -15,7 +15,6 @@ Nas duas bases, a nota de cada competência é convertida em uma classe ordinal 
 
 \textbf{BERTimbau com regressão ordinal.} Replicamos o modelo ordinal do artigo original: o BERTimbau base~\cite{souza2020bertimbau} com a função de perda CORN~\cite{shi2021corn}, treinando um modelo independente para cada competência. A representação do \textit{token} [CLS] passa por \textit{dropout} (0,2) e por uma camada linear de 5 saídas, correspondentes às 6 classes. O ajuste fino usa o treino da Fonte A, com AdamW (taxa de aprendizado $3\times10^{-5}$, \textit{weight decay} 0,01, lotes de 8), no máximo 15 épocas e parada antecipada pela perda de validação (paciência 2), com semente 42. Esses hiperparâmetros foram definidos por nós e podem diferir dos do artigo original. O modelo é treinado apenas no AES-ENEM e aplicado ao EssayBR sem nenhum ajuste.
 
-\textbf{LLM.} Avaliamos \textbf{[NOME E VERSÃO DA LLM]} sem ajuste fino. A LLM recebe apenas o texto da redação, como o BERTimbau, pois o EssayBR não traz o enunciado dos temas. Um \textit{prompt} descreve as cinco competências do ENEM e pede, para cada uma, uma nota entre 0, 40, 80, 120, 160 e 200, em formato estruturado. \textbf{[Definir: \textit{zero-shot} ou \textit{few-shot}, temperatura e data das execuções.]}
 
 \subsection{Protocolo de avaliação}
 
