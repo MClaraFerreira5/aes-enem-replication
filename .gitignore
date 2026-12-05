@@ -6,16 +6,31 @@ data/outputs/
 # Manter apenas as documentações das pastas
 !data/**/README.md
 
+# Ignorar pesos e logs de treinamento (pesados demais para Git/Drive)
+checkpoints/
 lightning_logs/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
 
+# Python
 __pycache__/
 *.pyc
+.venv/
 
+# Arquivos ocultos do Windows / Google Drive
 *.ini
-docs/main.aux
-docs/main.log
-docs/main.fdb_latexmk
-docs/main.fls
-docs/main.bbl
-docs/main.synctex.gz
-docs/main.blg
+desktop.ini
+
+# Arquivos auxiliares de compilação do LaTeX
+.texbuild/
+*.aux
+*.log
+*.fdb_latexmk
+*.fls
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz

@@ -51,6 +51,9 @@ class BERTimbauForAES(pl.LightningModule):
         outputs = self.bert(input_ids=input_ids, attention_mask=attention_mask)
         # Utilizar a representação do token [CLS] (pooler_output ou primeira posição)
         cls_output = outputs.last_hidden_state[:, 0, :]
+        # Cast explícito para float32: o backbone DeBERTa-v3 pode retornar bf16/fp16
+        # em mixed-precision, mas o classifier é inicializado em float32.
+        cls_output = cls_output.float()
         cls_output = self.dropout(cls_output)
         logits = self.classifier(cls_output)
         return logits

@@ -1,0 +1,39 @@
+\section{Trabalhos Relacionados}
+\label{sec:relacionados}
+
+\subsection{Fundamentos da correção automática de redações}
+\label{sec:rel-fundamentos}
+
+A correção automática de redações, do inglês \textit{Automated Essay Scoring} (AES), é investigada desde o trabalho pioneiro de Page~\cite{page1966imminence}. Trabalhos de revisão sintetizam meio século de avanços~\cite{ke2019survey,klebanov2020fifty} e indicam que o problema permanece em aberto~\cite{ke2019survey}. Entre os sistemas baseados em atributos, o e-rater destaca-se por empregar um conjunto reduzido e interpretável de características textuais~\cite{attali2006erater}.
+
+Posteriormente, as redes neurais reduziram a dependência da engenharia de atributos. Taghipour e Ng~\cite{taghipour2016neural} demonstraram que uma rede recorrente do tipo LSTM superava um forte modelo de referência. Em seguida, Yang et al.~\cite{yang2020r2bert} ajustaram o BERT com uma função de perda que combina regressão e ordenação. Em contrapartida, Mayfield e Black~\cite{mayfield2020bert} observaram que o ajuste fino do BERT obtinha desempenho semelhante ao de modelos clássicos, com custo computacional muito superior.
+
+Como as notas são ordenadas, a tarefa também pode ser formulada como regressão ordinal. O método CORAL garante a consistência entre os limiares por meio do compartilhamento de pesos~\cite{cao2020coral}. O CORN, por sua vez, obtém essa garantia com probabilidades condicionais e dispensa tal restrição~\cite{shi2021corn}. Quanto à avaliação, a métrica mais adotada é o \textit{Quadratic Weighted Kappa} (QWK)~\cite{ke2019survey}, derivado do kappa ponderado~\cite{cohen1968kappa}. Todavia, ela é sensível à escala e à distribuição das notas, o que recomenda o uso de métricas complementares~\cite{doewes2023qwk}.
+
+\subsection{Correção automática de redações em português}
+\label{sec:rel-portugues}
+
+Entre os primeiros estudos com redações no formato do ENEM, destacam-se abordagens baseadas em atributos extraídos manualmente. Amorim e Veloso~\cite{amorim2017multiaspect} analisaram 1.840 redações e obtiveram QWK global de 0,42 após a sobreamostragem das classes. Já Fonseca et al.~\cite{fonseca2018grading} compararam uma rede neural a um conjunto amplo de atributos e alcançaram QWK global de até 0,752, obtido com os atributos. Os atributos foram superiores nas quatro primeiras competências, enquanto a rede obteve melhor resultado na quinta. Entretanto, o corpus desse estudo, com cerca de 56 mil redações, não foi disponibilizado publicamente~\cite{marinho2022essaybr}.
+
+A escassez de dados abertos motivou a criação do Essay-BR, inicialmente com 4.570 redações~\cite{marinho2021essaybr}. A versão estendida reúne 6.579 redações de 151 temas, e seus modelos de referência atingiram QWK global de até 0,53~\cite{marinho2022essaybr}. Há ainda um estudo com redações de um exame público~\cite{sirotheau2020avaliacao}. Como escalas, dados e partições diferem, esses valores não são diretamente comparáveis.
+
+\subsection{O \textit{benchmark} AES-ENEM e seus desdobramentos}
+\label{sec:rel-benchmark}
+
+Silveira et al.~\cite{silveira-etal-2024-new}, trabalho base deste artigo, argumentam que os recursos anteriores eram escassos, privados ou continham problemas de qualidade. No Essay-BR, identificaram comentários de corretores misturados aos textos e ausência de rastreabilidade das fontes. O \textit{benchmark} proposto reúne 3.586 redações de dois \textit{sites}, e parte delas foi reavaliada por dois especialistas. O QWK global entre os especialistas foi de 0,69, mas a concordância de cada um com as notas dos \textit{sites} foi de apenas 0,39 e 0,49.
+
+Nesse \textit{benchmark}, o BERTimbau~\cite{souza2020bertimbau} foi avaliado como classificador, regressor e regressor ordinal com CORN. Os autores consideraram a formulação ordinal a mais adequada, sobretudo ao priorizar o QWK e a divergência, embora o classificador tenha sido superior em acurácia. Na configuração ordinal com o modelo base, o QWK por competência variou de 0,29 a 0,50 no teste completo. Os autores também compararam esse modelo a uma regressão com atributos manuais e não encontraram um vencedor claro, o que indica espaço para melhorias. Eles recomendam, ainda, o subconjunto de teste sem divergência entre anotadores como padrão para avaliações futuras. 
+
+Desde então, diferentes estratégias foram investigadas sobre os mesmos dados. Matos e Feltrim~\cite{matos2026representacoes} aplicaram o CORAL a combinações de atributos linguísticos e representações do BERTimbau. Já Chalegre et al.~\cite{chalegre2026engenharia} compararam a engenharia de características a modelos \textit{Transformer} ajustados. Silveira e Mauá~\cite{silveira2026neurosymbolic} propuseram modelos neuro-simbólicos com desempenho comparável ao do BERTimbau e do GPT-4o e, segundo eles, mais interpretáveis.
+
+\subsection{Modelos de linguagem e generalização entre bases}
+\label{sec:rel-llm}
+
+Os grandes modelos de linguagem (LLMs) permitem avaliar redações sem treinamento específico. Mizumoto e Eguchi~\cite{mizumoto2023gpt} relataram que o GPT-3 apresentou precisão razoável e potencial para apoiar avaliadores humanos. Entretanto, em outro conjunto de dados, o ChatGPT e o Llama ficaram muito abaixo dos modelos supervisionados~\cite{mansour2024llm}. Em outro estudo, estratégias de \textit{prompt} mais elaboradas melhoraram a avaliação sem exemplos, mas ela permaneceu abaixo de um modelo supervisionado~\cite{lee2024zeroshot}.
+
+Em português, Barbosa et al.~\cite{barbosa2025llm} avaliaram codificadores, LLMs ajustados e LLMs sem exemplos em temas não vistos no treinamento. Nenhuma arquitetura foi superior em todas as competências, e os codificadores apresentaram boa relação entre custo e desempenho. Na versão original do Essay-BR, Utino e Mann~\cite{utino2025zeroshot} obtiveram QWK global de até 0,57 com um exemplo no \textit{prompt}. Como comparação, o melhor modelo por atributos relatado na criação do corpus alcançara 0,51.
+
+A generalização para dados diferentes dos de treinamento constitui outro desafio. O desempenho tende a cair quando o modelo avalia temas não vistos~\cite{phandi2015adaptation}. Além disso, Eltanbouly et al.~\cite{eltanbouly2026generalizability} mostraram que a avaliação em uma única base é insuficiente para medir a generalização. No contexto brasileiro, Rossman et al.~\cite{rossman2026official} avaliaram em redações oficiais do ENEM modelos treinados em simulados, com e sem ajuste adicional em redações oficiais. Os resultados variaram entre competências, e o teste continha apenas 43 redações.
+
+Diante desse cenário, este trabalho replica a configuração ordinal com o BERTimbau base de Silveira et al.~\cite{silveira-etal-2024-new}. Em seguida, avalia o modelo no Essay-BR estendido sem novo treinamento, após remover as redações presentes nas duas bases. Nas buscas realizadas, não foi identificado estudo que relatasse essa avaliação cruzada.
+% Quando a avaliação com a LLM for executada, acrescentar aqui uma frase sobre ela.

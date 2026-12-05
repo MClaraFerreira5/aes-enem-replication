@@ -1,0 +1,35 @@
+\section{Fundamentação Teórica}
+\label{sec:fundamentacao}
+
+\subsection{Rubrica do ENEM e Formulação Ordinal}
+A redação dissertativo-argumentativa do ENEM é avaliada em cinco competências: domínio da norma-padrão (C1), compreensão do tema e uso de repertório (C2), seleção e organização de argumentos (C3), coesão textual (C4) e proposta de intervenção com respeito aos direitos humanos (C5)~\cite{marinho2022essaybr,silveira-etal-2024-new}. Cada competência recebe uma nota discreta no conjunto $\{0, 40, 80, 120, 160, 200\}$, totalizando de $0$ a $1000$ pontos. No exame oficial, diferenças entre dois corretores superiores a $80$ pontos em uma competência ou a $100$ pontos na nota global configuram divergência~\cite{silveira-etal-2024-new}.
+
+Na tarefa de correção automática (\textit{Automated Essay Scoring} -- AES), mapear o texto para os seis níveis de cada competência por meio de classificação nominal ignora a ordem natural da rubrica, penalizando igualmente desvios de $40$ e de $200$ pontos. Por outro lado, a regressão contínua captura a noção de distância, mas desconsidera que as notas válidas formam degraus discretos. A regressão ordinal concilia ambas as propriedades ao preservar tanto a discretização quanto a hierarquia entre os níveis~\cite{ke2019survey,cao2020coral}.
+
+\subsection{Representações Contextuais e BERTimbau}
+Codificadores baseados na arquitetura \textit{Transformer}, como o BERT~\cite{devlin2019bert}, segmentam o texto em subpalavras e aplicam autoatenção bidirecional para construir representações dependentes do contexto. Esse resumo semântico é concentrado no vetor final do \textit{token} especial \texttt{[CLS]}, respeitando o limite estrutural de $512$ \textit{tokens} de entrada~\cite{mayfield2020bert}. 
+
+Para o português brasileiro, o BERTimbau~\cite{souza2020bertimbau} pré-treina essa arquitetura no corpus BrWaC com vocabulário \textit{cased}, preservando capitalização e acentuação gráfica essenciais à avaliação gramatical. Na variante \textit{Base} ($12$ camadas e dimensão oculta de $768$), acoplam-se uma camada de \textit{dropout} e uma projeção linear sobre a representação do \textit{token} \texttt{[CLS]} durante o ajuste fino~\cite{silveira-etal-2024-new}.
+
+\subsection{Regressão Ordinal com CORN}
+A decomposição ordinal converte os $K = 6$ níveis da rubrica em $K - 1 = 5$ tarefas binárias associadas aos eventos $y > r_k$ (superar cada limiar $r_k$). Treinar esses classificadores de forma independente pode violar a monotonicidade das probabilidades acumuladas, fazendo com que níveis mais altos recebam probabilidades maiores que níveis anteriores. O método CORAL~\cite{cao2020coral} evita essa inconsistência ao impor o compartilhamento de pesos na camada final, ao custo de menor flexibilidade do modelo.
+
+O método CORN~\cite{shi2021corn} dispensa o compartilhamento de pesos ao estimar probabilidades condicionais $P(y > r_k \mid y > r_{k-1}, x)$ e reconstruir a probabilidade acumulada pela regra da cadeia:
+\[
+P(y > r_k \mid x) = \prod_{j=1}^{k} P(y > r_j \mid y > r_{j-1}, x)
+\]
+Como cada termo condicional pertence ao intervalo $(0, 1)$, o produto resultante é garantidamente não crescente. Durante o treino, a perda binária da saída $k$ considera apenas as amostras que satisfazem $y > r_{k-1}$. Na inferência, conta-se quantas probabilidades acumuladas ultrapassam o limiar de $0{,}5$ para obter o nível discreto $\hat{y} \in \{0, \dots, 5\}$, multiplicando-o por $40$ para recuperar a pontuação da competência.
+
+\subsection{Métricas de Avaliação}
+O \textit{Quadratic Weighted Kappa} (QWK)~\cite{cohen1968kappa,ke2019survey} mensura a concordância ordinal descontando o acaso:
+\[
+    \text{QWK} = 1 - \frac{\sum_{i,j} w_{ij} O_{ij}}{\sum_{i,j} w_{ij} E_{ij}}, \quad \text{com } w_{ij} = \frac{(i - j)^2}{(N - 1)^2}
+\]
+em que $O$ e $E$ representam as matrizes de contingência observada e esperada entre os $N$ níveis, $1$ indica acordo perfeito e $0$ equivale ao acaso.
+
+Como o QWK é sensível à distribuição marginal e à amplitude da escala~\cite{doewes2023qwk}, ele é complementado por três métricas adicionais:
+\begin{itemize}
+    \item \textbf{Acurácia Exata (ACC):} indica o percentual de redações em que a nota prevista coincide exatamente com a nota de referência~\cite{silveira-etal-2024-new}.
+    \item \textbf{RMSE (\textit{Root Mean Squared Error}):} mede a magnitude média dos erros em pontos, devendo ser interpretado em relação ao desvio-padrão das notas reais da base (que corresponde ao erro de um preditor constante na média).
+    \item \textbf{Taxa de Divergência (DIV):} calcula o percentual de redações com erro absoluto superior a $80$ pontos nas competências isoladas ou superior a $100$ pontos na nota global, refletindo diretamente o critério oficial do ENEM~\cite{silveira-etal-2024-new}.
+\end{itemize}
