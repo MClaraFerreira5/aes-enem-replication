@@ -35,6 +35,11 @@ Jacob Cohen.
 \newblock Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit.
 \newblock {\em Psychological Bulletin}, 70(4):213--220, 1968.
 
+\bibitem{devlin2019bert}
+Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.
+\newblock {BERT}: Pre-training of deep bidirectional transformers for language understanding.
+\newblock In {\em Proceedings of the 2019 Conference of the North {A}merican Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)}, pages 4171--4186, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics.
+
 \bibitem{doewes2023qwk}
 Afrizal Doewes, Nughthoh~Arfawi Kurdhi, and Akrati Saxena.
 \newblock Evaluating quadratic weighted kappa as the standard performance metric for automated essay scoring.
