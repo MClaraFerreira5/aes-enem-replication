@@ -13,7 +13,7 @@
 
 \sloppy
 
-\title{Titulo do artigo}
+\title{Replicação e avaliação cruzada de modelos para correção automática de redações do ENEM}
 
 \author{
     Maria Clara de Souza Aquino\inst{1},
@@ -23,20 +23,21 @@
 \address{
     Universidade Federal Rural de Pernambuco\\
     Engenharia da Computação\\
-    \email{\{,mariaclara.ferreira\}@ufrpe.br}
+    \email{\{clara.aquino@ufrpe.br,mariaclara.ferreira@ufrpe.br\}}
 }
 
 \begin{document}
     \maketitle
     \begin{abstract}
-    test
+    Automated essay scoring can support teachers, but its generalization to other corpora must be verified. This work partially replicates the AES-ENEM benchmark and evaluates the resulting models on a second corpus. BERTimbau with CORN ordinal regression was trained on AES-ENEM and applied, without further tuning, to 6,194 Essay-BR essays. With the original hyperparameters, the mean quadratic weighted kappa (QWK) across competencies was 0.386, close to the published 0.384. The ensemble of an adjusted configuration reached 0.416. On Essay-BR, the mean QWK of the ordinal models ranged from 0.393 to 0.429. Under the same hyperparameters, regression outperformed the ordinal formulation (0.405 against 0.386).
     \end{abstract}
 
 
     \begin{resumo}
-    Teste
+    A correção automática de redações pode apoiar professores, mas a sua generalização precisa ser verificada. Este trabalho objetiva replicar parcialmente o \textit{benchmark} AES-ENEM e avaliar os modelos em um segundo corpus. O BERTimbau com regressão ordinal CORN foi treinado no AES-ENEM e aplicado, sem ajuste adicional, a 6.194 redações do Essay-BR. Com os hiperparâmetros originais, o \textit{Quadratic Weighted Kappa} (QWK) médio das competências foi de 0,386, próximo ao 0,384 publicado. O \textit{ensemble} de uma configuração ajustada alcançou 0,416. No Essay-BR, o QWK médio dos modelos ordinais variou de 0,393 a 0,429. Sob os mesmos hiperparâmetros, a regressão superou a ordinal (0,405 contra 0,386).
     \end{resumo}
 
+    \input{sections/01-introduction}
     \input{sections/02-trabalhos-relacionados}
     \input{sections/03-fundamentacao}
     \input{sections/03-metodologia}
