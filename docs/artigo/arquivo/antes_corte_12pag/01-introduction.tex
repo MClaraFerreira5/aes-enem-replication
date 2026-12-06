@@ -1,0 +1,21 @@
+\section{Introdução}
+\label{sec:introducao}
+
+A correção automática de redações, do inglês \textit{Automated Essay Scoring} (AES), consiste em atribuir notas a textos por meio de modelos computacionais~\cite{ke2019survey}. No formato do Exame Nacional do Ensino Médio (ENEM), cada redação recebe de 0 a 200 pontos em cinco competências, em intervalos de 40~\cite{silveira-etal-2024-new}. Este trabalho investiga a previsão dessas notas em português e o desempenho dos modelos em um corpus não usado no treinamento.
+
+A correção automática é relevante pelo potencial de reduzir a carga de professores e de ampliar o acesso a ferramentas educacionais~\cite{silveira-etal-2024-new}. No ENEM, cada redação é avaliada por dois a quatro corretores, o que envolve um esforço humano considerável~\cite{silveira-etal-2024-new}. Um sistema automático, porém, somente é útil se o seu desempenho se mantiver diante de textos de outras origens.
+
+A dificuldade de avaliar redações automaticamente começa pela nota de referência, sujeita à discordância entre avaliadores. No AES-ENEM, o QWK global entre dois especialistas foi de 0,69, mas a concordância de cada um com as notas originais foi de 0,39 e 0,49~\cite{silveira-etal-2024-new}. Os dados também são limitados, e a parcela usada neste estudo reúne apenas 395 redações. Além disso, corpora distintos podem compartilhar textos e diferir na distribuição das notas, o que dificulta a comparação.
+
+A generalização dos modelos treinados no \textit{benchmark} AES-ENEM permanece pouco investigada, pois o artigo original os avalia em redações da própria base~\cite{silveira-etal-2024-new}. Contudo, a avaliação em uma única base é insuficiente para medir essa capacidade~\cite{eltanbouly2026generalizability}. No contexto brasileiro, estudou-se a transferência de simulados para um teste com apenas 43 redações oficiais~\cite{rossman2026official}. Nas buscas realizadas, não foi identificada avaliação, no Essay-BR estendido~\cite{marinho2022essaybr}, de modelos treinados no AES-ENEM.
+
+A abordagem adotada replica o BERTimbau \textit{base}~\cite{souza2020bertimbau} com a regressão ordinal CORN~\cite{shi2021corn}, em três configurações de treinamento. Os modelos são avaliados no AES-ENEM e, sem ajuste adicional, em 6.194 redações do Essay-BR. Com os hiperparâmetros do artigo original, o QWK médio das competências foi de 0,386, próximo ao 0,384 publicado, mas com diferenças por competência. No Essay-BR, esse valor variou de 0,393 a 0,429 entre os modelos ordinais. Os resultados são limitados pelo teste pequeno, com 209 instâncias, e por divisões de dados diferentes das originais.
+
+As principais contribuições deste trabalho são:
+\begin{itemize}
+    \item uma replicação parcial do \textit{benchmark}, na qual o \textit{ensemble} da configuração ajustada alcançou QWK médio de 0,416 (Seções~\ref{sec:metodologia} e~\ref{sec:res-reproducao}),
+    \item uma comparação entre formulações, em que a regressão superou a ordinal em QWK médio, com 0,405 contra 0,386 (Seção~\ref{sec:res-formulacoes}),
+    \item uma avaliação cruzada no Essay-BR, após a remoção de 383 redações compartilhadas entre as bases (Seção~\ref{sec:res-essaybr}).
+\end{itemize}
+
+O restante do artigo discute os trabalhos relacionados (Seção~\ref{sec:relacionados}) e os fundamentos teóricos (Seção~\ref{sec:fundamentacao}). Em seguida, são apresentados a metodologia (Seção~\ref{sec:metodologia}) e os resultados (Seção~\ref{sec:resultados}).

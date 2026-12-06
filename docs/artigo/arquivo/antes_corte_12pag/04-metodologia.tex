@@ -1,0 +1,76 @@
+\section{Metodologia}
+\label{sec:metodologia}
+
+O objetivo deste estudo é replicar, em parte, o \textit{benchmark} de Silveira et al.~\cite{silveira-etal-2024-new} e avaliar os modelos obtidos em um segundo corpus. A tarefa consiste em prever a nota de cada uma das cinco competências do ENEM, que assume os valores 0, 40, 80, 120, 160 ou 200. A nota total, de 0 a 1.000, corresponde à soma das cinco previsões. As subseções a seguir apresentam o escopo, os dados, o modelo, os experimentos e o protocolo de avaliação, com a distinção entre as etapas já executadas e as pendentes.
+
+\subsection{Escopo da replicação}
+
+A replicação concentra-se no BERTimbau \textit{base} com regressão ordinal, treinado apenas na Fonte A do AES-ENEM. Não são reproduzidos a variante \textit{large}, os pré-treinamentos com a Fonte B nem o regressor baseado em características manuais do artigo original. Como extensão, os modelos treinados no AES-ENEM são aplicados ao Essay-BR sem qualquer ajuste adicional.
+
+\subsection{Bases de dados e pré-processamento}
+
+\textbf{AES-ENEM.} Utilizou-se a Fonte A com notas de avaliadores, cujas redações foram coletadas do portal Educação UOL~\cite{silveira-etal-2024-new}. A base reúne 395 redações de 41 temas, e cada uma tem até três anotações: a nota do portal e as de dois avaliadores. Conforme o artigo original, cada anotação foi tratada como uma instância, o que totalizou 1.165 instâncias.
+
+As instâncias foram usadas nas divisões de treino (758), validação (198) e teste (209), sem temas ou textos repetidos entre elas. Essas quantidades diferem das relatadas no artigo original, que são 738, 204 e 213, respectivamente~\cite{silveira-etal-2024-new}. Por esse motivo, a comparação numérica com os resultados publicados deve ser interpretada como aproximada.
+
+\textbf{Essay-BR.} Adotou-se a versão estendida do corpus~\cite{marinho2022essaybr}, com uma única nota por competência. O arquivo utilizado contém 6.577 redações de 151 temas, duas redações a menos do que o total publicado~\cite{marinho2022essaybr}. Utilizou-se o arquivo com o texto já limpo, e os parágrafos de cada redação foram unidos por quebras de linha. Essa base foi reservada exclusivamente à avaliação, sem participar de nenhum treinamento.
+
+Como as duas bases compartilham redações, realizou-se a remoção da sobreposição antes da avaliação. Cada texto foi decomposto em sequências de 8 palavras consecutivas, em letras minúsculas. Considerou-se repetida a redação do Essay-BR com mais de 30\% dessas sequências presentes no treino, na validação ou no teste do AES-ENEM. O critério identificou 383 redações (5,8\%), e restaram 6.194 para a avaliação.
+
+Nas duas bases, cada nota foi dividida por 40, o que resultou em uma classe ordinal de 0 a 5. A única entrada do modelo é o texto da redação, sem o enunciado do tema. Os textos foram segmentados pelo tokenizador do BERTimbau e truncados em 512 \textit{tokens}.
+
+\subsection{Modelo e linha de base}
+
+O modelo utiliza o BERTimbau \textit{base}, um modelo BERT pré-treinado em português~\cite{souza2020bertimbau}. A representação do \textit{token} [CLS] passa por \textit{dropout} (0,2) e por uma camada linear com 5 saídas, que correspondem às 6 classes. Para respeitar a ordem das notas, emprega-se a função de perda CORN~\cite{shi2021corn}. A classe prevista equivale ao número de probabilidades cumulativas superiores a 0,5. Treina-se um modelo independente para cada competência.
+
+Como referência inferior, aplicou-se o ZeroRule, que prevê sempre a nota mais frequente de cada competência no treino. Esse preditor também é adotado como comparação no artigo original~\cite{silveira-etal-2024-new}. A sua avaliação foi executada no teste do AES-ENEM, o que permite verificar o ganho obtido com o uso do texto.
+
+\subsection{Configurações de treinamento}
+
+Três configurações de treinamento do mesmo modelo são comparadas, conforme a Tabela~\ref{tab:config}. Todas utilizam o otimizador AdamW, \textit{weight decay} de 0,01 e precisão mista. Em cada uma, mantêm-se os pesos da melhor época segundo o respectivo critério de validação.
+
+\begin{table}[ht]
+\centering
+\caption{Configurações de treinamento do BERTimbau com regressão ordinal}
+\label{tab:config}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Parâmetro} & \textbf{E1 (inicial)} & \textbf{E2 (ajustada)} & \textbf{E3 (artigo)} \\
+\hline
+Taxa de aprendizado & $3\times10^{-5}$ & $2\times10^{-5}$ & $10^{-4}$ \\
+Tamanho do lote & 8 & 16 & 16 \\
+Máximo de épocas & 15 & 20 & 20 \\
+Critério de parada & perda de validação & QWK de validação & QWK de validação \\
+Paciência (épocas) & 2 & 4 & 3 \\
+Sementes & 42 & 42, 43, 44 & 42, 43, 44 \\
+\textit{Warmup} e decaimento linear & não & sim (10\%) & não \\
+Corte de gradiente (norma 1,0) & não & sim & não \\
+\hline
+\end{tabular}
+\end{table}
+
+A configuração E1 constituiu a primeira execução, com hiperparâmetros definidos pelas autoras. Na configuração E2, o treinamento foi ajustado, e o \textit{weight decay} deixou de incidir sobre os vieses e as camadas de normalização. Os modelos das duas configurações já foram treinados.
+
+% PENDENTE: quando a E3 terminar, passar este parágrafo para o passado.
+A configuração E3 segue os hiperparâmetros que o artigo original informa para o ajuste fino na Fonte A: lote de 16, taxa de $10^{-4}$, \textit{weight decay} de 0,01 e paciência de três épocas~\cite{silveira-etal-2024-new}. O artigo não informa o número máximo de épocas, o \textit{dropout} nem as sementes, que foram definidos neste estudo. O treinamento dos 15 modelos dessa configuração, três para cada competência, encontra-se em execução.
+
+Nas configurações com três sementes, são calculados a média e o desvio-padrão das métricas entre as execuções. Além disso, forma-se um \textit{ensemble} pela média dos valores esperados das três sementes, arredondada para o nível de nota mais próximo. Essa medida reduz a dependência de uma única inicialização.
+
+Tentou-se também treinar o mDeBERTa-v3 \textit{base}, mas a perda de validação assumiu valores indefinidos. Em consequência, a execução foi descartada. Nenhum resultado desse modelo é considerado neste estudo.
+
+% PENDENTE (OPCIONAL): apagar este parágrafo se o notebook 05 não for executado.
+Como etapa complementar, condicionada ao prazo, serão treinadas as formulações de classificação, com entropia cruzada, e de regressão, com erro quadrático médio. Ambas usarão os hiperparâmetros e as sementes da configuração E3, o que corresponde a 30 modelos adicionais. As três formulações serão comparadas pelo número de competências em que cada uma obtiver o melhor valor em cada métrica, com divisão dos empates.
+
+\subsection{Protocolo de avaliação}
+
+A avaliação ocorre em dois cenários: o teste do AES-ENEM (209 instâncias) e o Essay-BR sem sobreposição (6.194 redações). O primeiro mede o desempenho na base de origem. O segundo mede a generalização para um corpus não usado no treinamento.
+
+São calculadas quatro métricas. A acurácia (ACC) é o percentual de concordância exata, e o RMSE é a raiz do erro quadrático médio, expressa em pontos. O QWK mede a concordância ordinal com penalização quadrática das discordâncias~\cite{cohen1968kappa}. A divergência (DIV) é o percentual de instâncias com diferença superior a 80 pontos em uma competência ou a 100 pontos na nota total~\cite{silveira-etal-2024-new}.
+
+O QWK é calculado sobre a escala completa de notas, com passos de 40 pontos, e recebe valor zero quando as previsões são constantes. Complementarmente, o RMSE é comparado ao desvio-padrão das notas reais, que equivale ao erro de um preditor constante igual à média. Essa comparação é necessária porque a dispersão das notas difere entre as duas bases.
+
+No AES-ENEM, avalia-se ainda um subconjunto sem divergência entre anotadores, recomendado pelo artigo original~\cite{silveira-etal-2024-new}. Como leitura principal, mantêm-se, em cada competência, as redações cujas anotações diferem em no máximo 80 pontos, o que resulta em 167 a 188 instâncias. A leitura alternativa, que exclui toda redação com qualquer divergência, conserva apenas 20 instâncias e não é usada para conclusões.
+
+Os experimentos são executados no Google Colab com GPU. As configurações E1 e E2 foram treinadas em GPUs G4 e L4, respectivamente. As etapas mais recentes utilizam uma GPU Tesla T4, com Python 3.13, PyTorch 2.14.1, Transformers 5.24.0, coral-pytorch 1.4.0 e scikit-learn 1.6.1.

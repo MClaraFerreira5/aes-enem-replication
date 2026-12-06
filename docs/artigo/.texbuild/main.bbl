@@ -10,11 +10,6 @@ Yigal Attali and Jill Burstein.
 \newblock Automated essay scoring with e-rater {V}.2.
 \newblock {\em The Journal of Technology, Learning and Assessment}, 4(3), 2006.
 
-\bibitem{barbosa2025llm}
-Andr{\'e} Barbosa, Igor~Cataneo Silveira, and Denis~Deratani Mau{\'a}.
-\newblock An empirical analysis of large language models for automated cross-prompt essay trait scoring in {B}razilian {P}ortuguese.
-\newblock {\em Journal of the Brazilian Computer Society}, 31(1):857--870, 2025.
-
 \bibitem{klebanov2020fifty}
 Beata Beigman~Klebanov and Nitin Madnani.
 \newblock Automated evaluation of writing -- 50 years and counting.
@@ -60,16 +55,6 @@ Zixuan Ke and Vincent Ng.
 \newblock Automated essay scoring: A survey of the state of the art.
 \newblock In {\em Proceedings of the Twenty-Eighth International Joint Conference on Artificial Intelligence}, pages 6300--6308, 2019.
 
-\bibitem{lee2024zeroshot}
-Sanwoo Lee, Yida Cai, Desong Meng, Ziyang Wang, and Yunfang Wu.
-\newblock Unleashing large language models' proficiency in zero-shot essay scoring.
-\newblock In {\em Findings of the Association for Computational Linguistics: {EMNLP} 2024}, pages 181--198, 2024.
-
-\bibitem{mansour2024llm}
-Watheq~Ahmad Mansour, Salam Albatarni, Sohaila Eltanbouly, and Tamer Elsayed.
-\newblock Can large language models automatically score proficiency of written essays?
-\newblock In {\em Proceedings of {LREC-COLING} 2024}, pages 2777--2786, 2024.
-
 \bibitem{marinho2022essaybr}
 Jeziel Marinho, Rafael Anch{\^i}eta, and Raimundo Moura.
 \newblock Essay-{BR}: a {B}razilian corpus to automatic essay scoring task.
@@ -90,20 +75,10 @@ Elijah Mayfield and Alan~W. Black.
 \newblock Should you fine-tune {BERT} for automated essay scoring?
 \newblock In {\em Proceedings of the Fifteenth Workshop on Innovative Use of NLP for Building Educational Applications}, pages 151--162, 2020.
 
-\bibitem{mizumoto2023gpt}
-Atsushi Mizumoto and Masaki Eguchi.
-\newblock Exploring the potential of using an {AI} language model for automated essay scoring.
-\newblock {\em Research Methods in Applied Linguistics}, 2(2):100050, 2023.
-
 \bibitem{page1966imminence}
 Ellis~B. Page.
 \newblock The imminence of... grading essays by computer.
 \newblock {\em The Phi Delta Kappan}, 47(5):238--243, 1966.
-
-\bibitem{phandi2015adaptation}
-Peter Phandi, Kian Ming~A. Chai, and Hwee~Tou Ng.
-\newblock Flexible domain adaptation for automated essay scoring using correlated linear regression.
-\newblock In {\em Proceedings of the 2015 Conference on Empirical Methods in Natural Language Processing}, pages 431--439, 2015.
 
 \bibitem{rossman2026official}
 La{\'i}s~Nuto Rossman, Igor~Cataneo Silveira, and Denis~Deratani Mau{\'a}.
@@ -139,11 +114,6 @@ F{\'a}bio Souza, Rodrigo Nogueira, and Roberto Lotufo.
 Kaveh Taghipour and Hwee~Tou Ng.
 \newblock A neural approach to automated essay scoring.
 \newblock In {\em Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing}, pages 1882--1891, 2016.
-
-\bibitem{utino2025zeroshot}
-Matheus Yasuo~Ribeiro Utino and Paulo Mann.
-\newblock From zero-shot to self-generated references: Leveraging {LLMs} for scoring {ENEM} essays.
-\newblock In {\em Anais do XVI Simp{\'o}sio Brasileiro de Tecnologia da Informa{\c{c}}{\~a}o e da Linguagem Humana}, pages 467--477, 2025.
 
 \bibitem{yang2020r2bert}
 Ruosong Yang, Jiannong Cao, Zhiyuan Wen, Youzheng Wu, and Xiaodong He.

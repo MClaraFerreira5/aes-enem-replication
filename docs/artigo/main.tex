@@ -34,7 +34,7 @@
 
 
     \begin{resumo}
-    A correção automática de redações pode apoiar professores, mas a sua generalização precisa ser verificada. Este trabalho objetiva replicar parcialmente o \textit{benchmark} AES-ENEM e avaliar os modelos em um segundo corpus. O BERTimbau com regressão ordinal CORN foi treinado no AES-ENEM e aplicado, sem ajuste adicional, a 6.194 redações do Essay-BR. Com os hiperparâmetros originais, o \textit{Quadratic Weighted Kappa} (QWK) médio das competências foi de 0,386, próximo ao 0,384 publicado. O \textit{ensemble} de uma configuração ajustada alcançou 0,416. No Essay-BR, o QWK médio dos modelos ordinais variou de 0,393 a 0,429. Sob os mesmos hiperparâmetros, a regressão superou a ordinal (0,405 contra 0,386).
+    A correção automática de redações pode apoiar professores, mas a sua generalização precisa ser verificada. Este trabalho tem o objetivo de replicar parcialmente o \textit{benchmark} AES-ENEM e avaliar os modelos em um segundo corpus. O BERTimbau com regressão ordinal CORN foi treinado no AES-ENEM e aplicado, sem ajuste adicional, a 6.194 redações do Essay-BR. Com os hiperparâmetros originais, o \textit{Quadratic Weighted Kappa} (QWK) médio das competências foi de 0,386, próximo ao 0,384 publicado. O \textit{ensemble} de uma configuração ajustada alcançou 0,416. No Essay-BR, o QWK médio dos modelos ordinais variou de 0,393 a 0,429. Sob os mesmos hiperparâmetros, a regressão superou a ordinal (0,405 contra 0,386).
     \end{resumo}
 
     \input{sections/01-introduction}
@@ -45,6 +45,7 @@
     \input{sections/06-discussao}
     \input{sections/07-conclusao}
     \bibliographystyle{plain} % trocar por sbc (sbc.bst) se disponível
-    \bibliography{refs}
+    {\small
+    \bibliography{refs}}
 
 \end{document}

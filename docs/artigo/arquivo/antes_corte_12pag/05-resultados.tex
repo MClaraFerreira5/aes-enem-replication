@@ -1,0 +1,79 @@
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Reprodução no AES-ENEM e impacto do protocolo de treino}
+\label{sec:res-reproducao}
+
+Na avaliação sobre o conjunto completo de teste da Fonte A ($M = 209$, parte superior da Tabela~\ref{tab:aes-enem}), o referencial ZeroRule estabeleceu o piso de desempenho com QWK nulo, acurácia exata (ACC) média de 34,35\%, RMSE médio de 61,85~pontos e divergência (DIV) de 14,64\% (228,43~pontos e 68,42\% na nota global). A configuração E3, fiel aos hiperparâmetros informados no artigo original ($10^{-4}$, três sementes), alcançou QWK médio de 0,386 e $0{,}504 \pm 0{,}015$ na nota global, reproduzindo com alta proximidade a média de 0,384 de Silveira et al.~\cite{silveira-etal-2024-new}: superou a referência em C1 (0,378 contra 0,29) e C4 (0,351 contra 0,29), aproximou-se em C2 (0,359 contra 0,37) e ficou abaixo em C3 (0,392 contra 0,47) e C5 (0,451 contra 0,50), evoluindo no \textit{ensemble} para QWK médio de 0,403, RMSE de 47,48~pontos e DIV de 3,83\%. Em contraste, a configuração inicial E1 (uma semente, parada por perda) registrou menor QWK médio (0,345; global de 0,455, com RMSE total de 191,87~pontos e DIV de 54,07\%), porém liderou em acurácia exata média (40,29\%, impulsionada por 55,98\% em C1 e 52,15\% em C4). Já a configuração ajustada E2 (três sementes) atingiu os melhores resultados ordinais individuais, com QWK médio de 0,405 e global de $0{,}529 \pm 0{,}016$ (destaque para C5 com $0{,}523 \pm 0{,}002$ e RMSE global de 184,20~pontos), enquanto seu \textit{ensemble} obteve a maior concordância média geral (0,416), o menor RMSE médio (46,01~pontos; global de 180,23~pontos) e a menor divergência média (3,35\%).
+
+No subconjunto sem divergência por competência ($M \in [167, 188]$, parte inferior da Tabela~\ref{tab:aes-enem}), todos os modelos elevaram substancialmente a concordância ao excluir anotações discrepantes. A configuração E3 avançou para QWK médio de 0,455 (0,472 no \textit{ensemble}), superando ligeiramente o 0,448 reportado no \textit{benchmark} original; a E1 chegou a 0,411 mantendo a maior ACC média (42,28\%); e a E2 atingiu 0,482 na média individual (com 0,591 em C5) e 0,487 no \textit{ensemble} (destaque para 0,579 em C1 e 0,526 em C4), reduzindo o RMSE médio para 40,88~pontos (abaixo dos 41,06 do artigo) e a DIV para 1,27\% (próxima a 1,24\%). Na leitura alternativa estrita, que exclui qualquer redação com divergência nas competências ou na nota total ($M = 20$ instâncias), a E2 manteve vantagem entre os modelos ordinais, com QWK médio de 0,455 e global de $0{,}550 \pm 0{,}037$ (0,597 no \textit{ensemble}).
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\caption{Resultados na Fonte A do AES-ENEM no conjunto completo ($M = 209$) e no subconjunto sem divergência por competência ($M \in [167, 188]$): QWK por competência (C1--C5) e nota global (Total), além das médias em C1--C5 de QWK, ACC (\%), RMSE (pontos) e DIV (\%). Modelos de 3 sementes reportam a média individual; \textit{ens.} indica \textit{ensemble}. Melhores valores por bloco e coluna em negrito.}
+\label{tab:aes-enem}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{6}{c}{\textbf{QWK}} & \multicolumn{4}{c}{\textbf{Médias (C1--C5)}} \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-11}
+\textbf{Modelo} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} & \textbf{C5} & \textbf{Total} & \textbf{QWK} & \textbf{ACC} & \textbf{RMSE} & \textbf{DIV} \\
+\midrule
+\multicolumn{11}{l}{\textit{Conjunto de teste completo ($M = 209$)}} \\
+Artigo (\textit{Ordinal Base}) & 0,29 & 0,37 & \textbf{0,47} & 0,29 & 0,50 & --- & 0,384 & 36,93 & 48,20 & 4,62 \\
+ZeroRule & 0,000 & 0,000 & 0,000 & 0,000 & 0,000 & 0,000 & 0,000 & 34,35 & 61,85 & 14,64 \\
+E1 (inicial, 1 sem.) & 0,344 & 0,291 & 0,318 & 0,292 & 0,480 & 0,455 & 0,345 & \textbf{40,29} & 48,94 & 5,84 \\
+E2 (ajustada, 3 sem.) & 0,412 & 0,348 & 0,374 & 0,367 & \textbf{0,523} & \textbf{0,529} & 0,405 & 39,36 & 48,10 & 5,01 \\
+E2 (\textit{ens.}) & 0,434 & 0,338 & 0,384 & \textbf{0,453} & 0,473 & 0,526 & \textbf{0,416} & 38,28 & \textbf{46,01} & \textbf{3,35} \\
+E3 (artigo, 3 sem.) & 0,378 & 0,359 & 0,392 & 0,351 & 0,451 & 0,504 & 0,386 & 35,31 & 51,03 & 6,09 \\
+E3 (\textit{ens.}) & 0,418 & \textbf{0,377} & 0,407 & 0,412 & 0,400 & 0,504 & 0,403 & 36,94 & 47,48 & 3,83 \\
+Classificação (3 sem.) & 0,383 & 0,228 & 0,373 & 0,299 & 0,466 & 0,473 & 0,350 & 36,91 & 54,00 & 8,58 \\
+Regressão (3 sem.) & \textbf{0,498} & 0,317 & 0,385 & 0,414 & 0,411 & 0,509 & 0,405 & 35,09 & 47,95 & 4,08 \\
+\midrule
+\multicolumn{11}{l}{\textit{Subconjunto sem divergência por competência ($M \in [167, 188]$)}} \\
+Artigo (\textit{Ordinal Base}) & 0,42 & \textbf{0,44} & \textbf{0,48} & 0,33 & 0,57 & --- & 0,448 & 39,91 & 41,06 & \textbf{1,24} \\
+ZeroRule & 0,000 & 0,000 & 0,000 & 0,000 & 0,000 & --- & 0,000 & 34,60 & 58,32 & 11,71 \\
+E1 (inicial, 1 sem.) & 0,460 & 0,326 & 0,340 & 0,365 & 0,564 & --- & 0,411 & \textbf{42,28} & 43,28 & 2,72 \\
+E2 (ajustada, 3 sem.) & 0,540 & 0,393 & 0,406 & 0,478 & \textbf{0,591} & --- & 0,482 & 41,15 & 42,62 & 2,26 \\
+E2 (\textit{ens.}) & 0,579 & 0,376 & 0,418 & \textbf{0,526} & 0,538 & --- & \textbf{0,487} & 40,41 & \textbf{40,88} & 1,27 \\
+E3 (artigo, 3 sem.) & 0,475 & 0,420 & 0,419 & 0,439 & 0,522 & --- & 0,455 & 37,60 & 45,45 & 3,27 \\
+E3 (\textit{ens.}) & 0,545 & 0,423 & 0,440 & 0,474 & 0,477 & --- & 0,472 & 39,22 & 42,10 & 1,50 \\
+Classificação (3 sem.) & 0,488 & 0,265 & 0,403 & 0,324 & 0,524 & --- & 0,401 & 38,44 & 48,78 & 5,40 \\
+Regressão (3 sem.) & \textbf{0,606} & 0,360 & 0,420 & 0,470 & 0,469 & --- & 0,465 & 37,48 & 43,02 & 1,94 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Comparação entre formulações de modelagem}
+\label{sec:res-formulacoes}
+
+Mantendo fixos os hiperparâmetros e as sementes da configuração E3 ($10^{-4}$, lotes de 16, paciência de 3 épocas no QWK e três sementes), a comparação entre as formulações ordinal (E3), multiclasse (Classificação) e contínua (Regressão) na Tabela~\ref{tab:aes-enem} evidencia compromissos distintos entre exatidão e erro ordinal. A Classificação obteve a maior acurácia exata entre as três no teste completo (36,91\% frente a 35,31\% da ordinal e 35,09\% da regressão), mas apresentou o pior QWK médio (0,350; global de $0{,}473 \pm 0{,}021$), o maior RMSE (54,00~pontos) e a maior taxa de divergência (8,58\%), confirmando a penalização de ignorar a ordem da rubrica descrita por Silveira et al.~\cite{silveira-etal-2024-new}. Por outro lado, a Regressão contínua alcançou QWK médio de 0,405 no conjunto completo (0,465 sem divergência) e $0{,}509 \pm 0{,}010$ na nota global, vencendo nas cinco competências em RMSE (média de 47,95~pontos) e DIV (4,08\%), puxada por C1 (0,498) e C4 (0,414). Em contrapartida, a abordagem ordinal (E3) superou a regressão em C2 (0,359 contra 0,317), C3 (0,392 contra 0,385) e C5 (0,451 contra 0,411), empatando com ela em número de competências lideradas em QWK entre as três formulações (duas vitórias cada, contra uma da classificação em C5 com 0,466).
+
+\subsection{Avaliação cruzada no Essay-BR}
+\label{sec:res-essaybr}
+
+Na aplicação direta dos modelos ordinais treinados no AES-ENEM sobre as 6.194 redações sem sobreposição do Essay-BR, sem novo ajuste fino (Tabela~\ref{tab:essaybr}), as configurações de três sementes selecionadas por QWK demonstraram melhor transferência média entre bases. O QWK médio das cinco competências subiu de 0,393 em E1 para 0,404 em E3 (atingindo 0,429 em seu \textit{ensemble}) e 0,422 em E2 (0,425 no \textit{ensemble}), enquanto na nota global a E3 alcançou $0{,}578 \pm 0{,}003$ (0,573 no \textit{ensemble}) e a E2 registrou $0{,}576 \pm 0{,}019$, superando o 0,562 de E1. Essa evolução foi impulsionada por ganhos consistentes em C2 (0,457 em E3 e 0,483 em E2 contra 0,395 em E1, chegando a 0,498 no \textit{ensemble} de E3) e em C3 (0,443 e 0,437 frente a 0,358), embora ambas tenham apresentado queda em C5 (0,400 e 0,385 contra 0,468 em E1, elevando a DIV nessa competência de 4,42\% para 5,74\% e 7,07\%). Ressalta-se que a exclusão prévia das 383 redações compartilhadas entre os corpora (5,8\% das 6.577 redações originais) evitou superestimar a generalização: em E1, manter essas instâncias inflava o QWK médio para 0,406, sobretudo em C2 (0,417) e C3 (0,389)~\cite{marinho2022essaybr,silveira-etal-2024-new}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Avaliação cruzada sem novo ajuste fino nas redações sem sobreposição do Essay-BR ($M = 6.194$): QWK por competência e nota global (Total), além das médias em C1--C5 de QWK, ACC (\%), RMSE (pontos) e DIV (\%).}
+\label{tab:essaybr}
+\begin{tabular}{lcccccccccc}
+\toprule
+ & \multicolumn{6}{c}{\textbf{QWK}} & \multicolumn{4}{c}{\textbf{Médias (C1--C5)}} \\
+\cmidrule(lr){2-7} \cmidrule(lr){8-11}
+\textbf{Modelo} & \textbf{C1} & \textbf{C2} & \textbf{C3} & \textbf{C4} & \textbf{C5} & \textbf{Total} & \textbf{QWK} & \textbf{ACC} & \textbf{RMSE} & \textbf{DIV} \\
+\midrule
+E1 (inicial, 1 sem.) & 0,336 & 0,395 & 0,358 & 0,409 & \textbf{0,468} & 0,562 & 0,393 & 45,93 & 37,88 & 2,05 \\
+E2 (ajustada, 3 sem.) & 0,372 & 0,483 & 0,437 & 0,434 & 0,385 & 0,576 & 0,422 & 46,09 & 38,82 & 2,38 \\
+E2 (\textit{ens.}) & \textbf{0,399} & 0,493 & 0,443 & 0,456 & 0,334 & 0,547 & 0,425 & \textbf{46,47} & \textbf{37,40} & 1,91 \\
+E3 (artigo, 3 sem.) & 0,325 & 0,457 & 0,443 & 0,396 & 0,400 & \textbf{0,578} & 0,404 & 42,58 & 41,17 & 2,41 \\
+E3 (\textit{ens.}) & 0,366 & \textbf{0,498} & \textbf{0,464} & \textbf{0,465} & 0,352 & 0,573 & \textbf{0,429} & 46,05 & 37,66 & \textbf{1,55} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nas métricas complementares sobre o Essay-BR sem sobreposição, a acurácia exata média variou de 42,58\% (E3) a 46,47\% (\textit{ensemble} de E2, com cerca de 12,5\% na nota global), o RMSE médio nas competências situou-se entre 41,17~pontos (E3) e 37,40~pontos (\textit{ensemble} de E2, enquanto na nota global variou de 133,68~pontos em E1 a 142,78~pontos em E3), e a divergência média recuou até 1,55\% no \textit{ensemble} de E3 (permanecendo entre 40,98\% e 46,42\% na soma global). Conforme discutido na Seção~\ref{sec:fundamentacao}, os valores brutos menores de RMSE no Essay-BR em relação ao teste do AES-ENEM (37,40 a 41,17 contra 46,01 a 51,03~pontos) refletem sobretudo a menor dispersão das notas reais da base externa, nas quais o erro quadrático do modelo aproxima-se do desvio-padrão dos rótulos nas primeiras competências.

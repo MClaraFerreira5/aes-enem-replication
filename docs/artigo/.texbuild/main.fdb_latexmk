@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex .texbuild/main"] 1796515699.68498 ".texbuild/main.aux" ".texbuild/main.bbl" ".texbuild/main" 1796515702.17199 0
+["bibtex .texbuild/main"] 1796580143.71946 ".texbuild/main.aux" ".texbuild/main.bbl" ".texbuild/main" 1796580146.06598 0
   "./refs.bib" 1796515041 12820 896b3f3eadc393bd905b90e7e3bd3b27 ""
-  ".texbuild/main.aux" 1796515701 8829 164677d6cc2e3204980d047a18039655 "pdflatex"
+  ".texbuild/main.aux" 1796580145 7977 5a48af5e95e6ab15b2ea758d1478dd56 "pdflatex"
   "c:/texlive/2026/texmf-dist/bibtex/bst/base/plain.bst" 1794010050 20613 bd3fbfa9f64872b81ac57a0dd2ed855f ""
   (generated)
   ".texbuild/main.bbl"
   ".texbuild/main.blg"
   (rewritten before read)
-["pdflatex"] 1796515700.17902 "main.tex" ".texbuild/main.pdf" "main" 1796515702.17252 0
-  ".texbuild/main.aux" 1796515701 8829 164677d6cc2e3204980d047a18039655 "pdflatex"
-  ".texbuild/main.bbl" 1796515700 9304 3fc63a12eb33e6488e575fd7abf0d5a0 "bibtex .texbuild/main"
+["pdflatex"] 1796580144.17018 "main.tex" ".texbuild/main.pdf" "main" 1796580146.06647 0
+  ".texbuild/main.aux" 1796580145 7977 5a48af5e95e6ab15b2ea758d1478dd56 "pdflatex"
+  ".texbuild/main.bbl" 1796580144 7577 08da552b179c6ac7a9244c36e3de1b1e "bibtex .texbuild/main"
   "c:/texlive/2026/texmf-dist/fonts/enc/dvips/base/8r.enc" 1794010376 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "c:/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1794010548 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "c:/texlive/2026/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1794010254 960 379cc0019370a9e0208a0a3f949f847a ""
@@ -119,13 +119,15 @@
   "c:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1794012284 5686581 154000ce240e67c421e99add11c88c54 ""
   "c:/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1794012357 3666023 37976c1f30365feb565abd20cf8fe30e ""
   "c:/texlive/2026/texmf.cnf" 1794012257 713 e69b156964470283e0530f5060668171 ""
-  "main.tex" 1796515696 2522 6d1f5759f0c66a1817ae14d233ab58a5 ""
+  "main.tex" 1796579866 2562 e9c2eaa74dc6986265c42feef429cb00 ""
   "sbc.sty" 1793997060 5736 d2de22e09ec028190b67ea84f5e587ec ""
   "sections/01-introduction.tex" 1796515254 3569 3122aa1dae9f60dc244117ac99854f03 ""
-  "sections/02-trabalhos-relacionados.tex" 1796444295 7076 fcc5db6bf8ef7c79d932f4ef6a3adb6e ""
-  "sections/03-fundamentacao.tex" 1796515041 4945 6e203de87ace22c35e6a9c3e68c7a852 ""
-  "sections/03-metodologia.tex" 1796444316 9718 563fcb45de4d1381414b3615a7df80e4 ""
-  "sections/04-resultados.tex" 1796515041 10723 c26c9f76b172fd462a97e8b645bbc9f9 ""
+  "sections/02-trabalhos-relacionados.tex" 1796579363 4943 e025a43cd903b9102387ba0ee01354c3 ""
+  "sections/03-fundamentacao.tex" 1796579840 3906 476e2c984b6f8c4bd4fd24c31dcd248e ""
+  "sections/04-metodologia.tex" 1796579866 6867 6e4636208ecc055d0dbd740daadd0eec ""
+  "sections/05-resultados.tex" 1796580054 8515 28d44882c4f23ffa3539a260dce7ec0a ""
+  "sections/06-discussao.tex" 1796579840 3120 1f76ecfa2ba16efc30d37366d38256df ""
+  "sections/07-conclusao.tex" 1796579866 1954 bd60a1f07e0e20e8b4a0f57f9ecef5a6 ""
   (generated)
   ".texbuild/main.aux"
   ".texbuild/main.log"
